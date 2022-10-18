@@ -7,3 +7,4 @@ Welcome to the TrajBridge wiki! The goal of this code base is to provide a bridg
     * Normalized Thrust + Body Rate (200Hz)
     * Normalized Thrust + Torques (200Hz)
 * Able to safely abort/land robots when algorithm fails or communication is compromised.
+* A Setup that is able to seamlessly switch between simulation and actual experiments.
