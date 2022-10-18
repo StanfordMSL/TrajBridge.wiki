@@ -2,7 +2,7 @@ Welcome to the TrajBridge wiki! The goal of this code base is to provide a bridg
 
 # Key Objectives
 * Have a Ground Control Station (GCS) that outputs a desired state (pose,twist) at 10Hz
-* Have a Companion Computer that can switch between three different types of input into the flight controller:
+* Have a Companion Computer that can switch between three different types of input into the flight controller (200Hz):
     * \[High Level (HiLe)\]: Pose,Twist 
     * \[Body Rates (BoRa)\]: Normalized Thrust + Body Rate 
     * \[Low Level (LoLe)\] Normalized Thrust + Torques
