@@ -62,5 +62,6 @@ roslaunch px4 posix_sitl.launch
 3. In the third terminal (in the TrajBridge repo) launch the simulated Direct Controller:\
 `rosrun bridge_px4 auto_rc`\
 The drone should take-off into a hover.
+![Screenshot from 2022-10-18 18-40-38](https://user-images.githubusercontent.com/9346297/196577172-5b63c6c5-bd80-4217-8a95-7fe9c7e4875c.png)
 
 ***
