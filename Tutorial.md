@@ -56,8 +56,11 @@ export ROS_PACKAGE_PATH=$ROS_PACKAGE_PATH:$(pwd)/Tools/simulation/gazebo/sitl_ga
 roslaunch px4 posix_sitl.launch
 ``` 
 2. In the second terminal (in the TrajBridge repo) launch the companion computer node(s):\
-`roslaunch bridge_px4 sitl.launch`
+`roslaunch bridge_px4 sitl.launch`\
+    a. If (2) doesn't successfully execute due to missing geographiclib datasets, install them accordingly:\
+     `sudo /opt/ros/noetic/lib/mavros/install_geographiclib_datasets.sh`
 3. In the third terminal (in the TrajBridge repo) launch the simulated Direct Controller:\
-`rosrun bridge_px4 auto_rc`
+`rosrun bridge_px4 auto_rc`\
+The drone should take-off into a hover.
 
 ***
