@@ -1,3 +1,7 @@
+# Compiling the Repo
+TrajBridge uses catkin-tools for compiling. After cloning the repo, trying doing `catkin build`. The service messages might not to be pre-compiled (TODO: fix the CMakeLists.txt so this doesn't happen) so for a quick workaround, simply compile with the cpp files commented out (add_executable, target_link_libraries).
+
+***
 # Testing the Repo in Simulation
 We start by testing the code base in simulation. Essentially, we want to be able to simulate the entire flightroom setup on the user's computer (which in reality is just the GCS in the flightroom). To do this we need to setup PX4 to run as SITL in a Gazebo simulation. Together these will produce a virtual instance of the flight controller and simulated pose and vehicle state data for TrajBridge to interface with.
 ![Screenshot from 2022-10-18 14-45-37](https://user-images.githubusercontent.com/9346297/196550961-d55ccd57-9daa-4fe7-85ab-0649f13c6648.png)
