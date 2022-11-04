@@ -5,6 +5,6 @@ Welcome to the TrajBridge wiki! The wiki is structured as follows:\
 **Flight Controller Setup**: The software installation steps on the low-level onboard computer\
 **Basic Tutorial Part I**: Flying the pipeline in simulation.\
 **Basic Tutorial Part II**: Flying the pipeline in hardware.\
-**Advanced Tutorial**: Using the NAC and SAC controllers.\
+**Advanced Tutorial**: Using the NAC and SAC controllers.
 
 The documentation is written from a 'how we did it' perspective. There may be better ways for the same objectives, there may be better ways for different/more general objectives. We're happy to take any feedback and ideas via the Issues tab.
