@@ -38,7 +38,6 @@ conda activate tb-env
 # Install the package that your controller resides in using pip. Using SplineController as an example:
 cd ~/<workspace>/TrajBridge
 pip install -e SplineController/
-
 ```
 And you're all set! To run an example:
 ```
