@@ -57,8 +57,8 @@ After executing the terminal (3) command, the drone will arm, takeoff and fly to
 
 Some notes on options:
 1. You can try out the velocity controller by running `ros2 launch px4_comm spline2velocity.launch.py`.
-2. You can change the trajectory you want to fly by going into either `spline2position.launch.py` or `spline2velocity.launch.py` and changing the trajectory. You can also tweak/create new trajectories by editing the .json files in SplineController/trajectories. The flat outputs are, as their name implies, the flat outputs of the quadcopter [x,y,z,yaw] and their derivatives. Note the yaw second and third derivative are free parameters (null values)
+2. You can change the trajectory you want to fly by going into either `spline2position.launch.py` or `spline2velocity.launch.py` and changing the trajectory parameter. You can also tweak/create new trajectories by editing the .json files in SplineController/trajectories. The flat outputs are, as their name implies, the flat outputs of the quadcopter [x,y,z,yaw] and their derivatives. Note that the yaw second and third derivative are free parameters (null values)
 3. You can tweak the `trajbridge.launch.py` to do the following:
    1. `auto_start`: Setting this to True automates the drone arming and taking off. You can set this to False to do so manually (useful in hardware)
-   2. `auto_land`: Setting this to True will cause the drone to land once it's done with the trajectory. Setting it to False will lock it at its current position while setting the yaw to the ready waypoint value (setting the position to ready waypoint might be dangerous).
+   2. `auto_land`: Setting this to True will cause the drone to land once it's done with the trajectory. Setting it to False will lock it at its current position while setting the yaw to the ready waypoint value (setting the position to ready waypoint might be dangerous). You can cause it to land by closing the trajbridge node or via RC.
    3. `wp_ready`: The ready waypoint [x,y,z,yaw] that the drone will start its trajectory from.
