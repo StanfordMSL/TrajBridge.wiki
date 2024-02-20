@@ -31,13 +31,13 @@ cd ~/<workspace>/
 # Clone TrajBridge:
 git clone https://github.com/StanfordMSL/TrajBridge.git
 
-# Create a activate a conda environment (preferably in Python 3.8). We call ours tb-env
-conda create -n tb-env python=3.8
-conda activate tb-env
+# Create and activate a conda environment (preferably in Python 3.8) for your package. We call ours sc-env after the Spline Controller
+conda create -n sc-env python=3.8
+conda activate sc-env
 
 # Install the package that your controller resides in using pip. Using SplineController as an example:
-cd ~/<workspace>/TrajBridge
-pip install -e SplineController/
+cd ~/<workspace>/TrajBridge/SplineController
+pip install -e .
 ```
 And you're all set! To run an example:
 ```
@@ -45,19 +45,24 @@ And you're all set! To run an example:
 micro-xrce-dds-agent udp4 -p 8888
 
 # In terminal (2) launch the quadcopter in Gazebo:
+cd ~/<workspace>/PX4-Autopilot
 make px4_sitl gazebo-classic
 
 # In terminal (3) launch the trajbridge node:
+cd ~/<workspace>/TrajBridge/Trajbridge
+source install/setup.bash
 ros2 launch px4_comm trajbridge.launch.py
 
-# Make sure terminal (4) is in the tb-env. When the trajbridge state machine shows ready do:
-ros2 launch px4_comm spline2position.launch.py
+# Make sure terminal (4) is in the sc-env. When the trajbridge state machine shows ready do:
+conda activate sc-env
+cd ~/<workspace>/TrajBridge/SplineController/scripts
+python spline2position_node.py line
 ```
 After executing the terminal (3) command, the drone will arm, takeoff and fly to a starting position. Once there, it is ready to receive setpoint commands, which we send it through the terminal (4) command.
 
 Some notes on options:
-1. You can try out the velocity controller by running `ros2 launch px4_comm spline2velocity.launch.py`.
-2. You can change the trajectory you want to fly by going into either `spline2position.launch.py` or `spline2velocity.launch.py` and changing the trajectory parameter. You can also tweak/create new trajectories by editing the .json files in SplineController/trajectories. The flat outputs are, as their name implies, the flat outputs of the quadcopter [x,y,z,yaw] and their derivatives. Note that the yaw second and third derivative are free parameters (null values)
+1. You can try out the velocity controller by running `python spline2velocity_node.py line`.
+2. You can change the trajectory you want to fly changing between the file names (with the '.json') in the SplineController/trajectories folder. You can also tweak/create new trajectories by editing the .json files. The flat outputs are, as their name implies, the flat outputs of the quadcopter [x,y,z,yaw] and their derivatives. Note that the yaw second and third derivative are free parameters (null values)
 3. You can tweak the `trajbridge.launch.py` to do the following:
    1. `auto_start`: Setting this to True automates the drone arming and taking off. You can set this to False to do so manually (useful in hardware)
    2. `auto_land`: Setting this to True will cause the drone to land once it's done with the trajectory. Setting it to False will lock it at its current position while setting the yaw to the ready waypoint value (setting the position to ready waypoint might be dangerous). You can cause it to land by closing the trajbridge node or via RC.
