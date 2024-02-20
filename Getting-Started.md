@@ -59,6 +59,8 @@ ros2 launch px4_comm trajbridge.launch.py
 
 # Make sure terminal (4) is in the sc-env. When the trajbridge state machine shows ready do:
 conda activate sc-env
+cd ~/<workspace>/TrajBridge/Trajbridge
+source install/setup.bash
 cd ~/<workspace>/TrajBridge/SplineController/scripts
 python spline2position_node.py line
 ```
