@@ -35,7 +35,7 @@ git clone https://github.com/StanfordMSL/TrajBridge.git
 cd ~/<workspace>/Trajbridge/Trajbridge
 colcon build
 
-# Create and activate a conda environment (preferably in Python 3.8) for your package. We call ours sc-env after the Spline Controller
+# Create and activate a conda environment (Python 3.8 for Ubuntu 20.04 and Python 3.10 for Ubuntu 22.04) for your package. We call ours sc-env after the Spline Controller
 conda create -n sc-env python=3.8
 conda activate sc-env
 
