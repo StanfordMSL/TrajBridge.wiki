@@ -76,7 +76,8 @@ Some notes on options:
 4. When making the px4 firmware you might need to install a few packages that might not be on your system by default:
    1. `pip3 install kconfiglib`
    2. `pip3 install --user jinja2 jsonschema`
-5. You might also have to install gazebo-classic by default:
+5. Faced some issues in setting things up for Ubuntu 22.04. Seems like first doing the instructions in: https://docs.px4.io/main/en/dev_setup/dev_env_linux_ubuntu.html and then going through with the rest helps.
+6. You might also have to install gazebo-classic by default:
    1. `sudo apt remove gz-garden`
    2. `sudo apt install aptitude`
    3. `sudo aptitude install gazebo libgazebo11 libgazebo-dev`
