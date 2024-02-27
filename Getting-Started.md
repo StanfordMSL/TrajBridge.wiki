@@ -73,3 +73,10 @@ Some notes on options:
    1. `auto_start`: Setting this to True automates the drone arming and taking off. You can set this to False to do so manually (useful in hardware)
    2. `auto_land`: Setting this to True will cause the drone to land once it's done with the trajectory. Setting it to False will lock it at its current position while setting the yaw to the ready waypoint value (setting the position to ready waypoint might be dangerous). You can cause it to land by closing the trajbridge node or via RC.
    3. `wp_ready`: The ready waypoint [x,y,z,yaw] that the drone will start its trajectory from.
+4. When making the px4 firmware you might need to install a few packages that might not be on your system by default:
+   1. `pip3 install kconfiglib`
+   2. `pip3 install --user jinja2 jsonschema`
+5. You might also have to install gazebo-classic by default:
+   1. `sudo apt remove gz-garden`
+   2. `sudo apt install aptitude`
+   3. `sudo aptitude install gazebo libgazebo11 libgazebo-dev`
