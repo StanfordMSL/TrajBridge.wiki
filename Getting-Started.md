@@ -81,3 +81,4 @@ Some notes on options:
    1. `sudo apt remove gz-garden`
    2. `sudo apt install aptitude`
    3. `sudo aptitude install gazebo libgazebo11 libgazebo-dev`
+7. Might need to ensure that gcc within conda environment is up to date: `conda install -c conda-forge gcc=12.1.0`
