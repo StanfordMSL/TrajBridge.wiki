@@ -82,3 +82,4 @@ Some notes on options:
    2. `sudo apt install aptitude`
    3. `sudo aptitude install gazebo libgazebo11 libgazebo-dev`
 7. Might need to ensure that gcc within conda environment is up to date: `conda install -c conda-forge gcc=12.1.0`
+8. If you can't make in PX4-Autopilot folder due to permission issues (and when you try with sudo, it says something like can't find kconfiglib), you need to change permissions for the PX4-Autopilot folder. Do `sudo chown -R <username> PX4-Autopilot/`
