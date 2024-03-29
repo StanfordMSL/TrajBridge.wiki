@@ -35,12 +35,13 @@ git clone https://github.com/StanfordMSL/TrajBridge.git
 cd ~/<workspace>/Trajbridge/Trajbridge
 colcon build
 
-# Create and activate a conda environment (Python 3.8 for Ubuntu 20.04 and Python 3.10 for Ubuntu 22.04) for your package. We call ours sc-env after the Spline Controller
+# Create and activate a conda environment for your package. We call ours sc-env after the SimpleController
 conda create -n sc-env
 conda activate sc-env
 
-# Install the package that your controller resides in using pip. Using SplineController as an example:
-cd ~/<workspace>/TrajBridge/SplineController
+# Install the package that your controller resides in using pip. Using SimpleController as an example:
+conda install pip
+cd ~/<workspace>/TrajBridge/SimpleController
 pip install -e .
 ```
 And you're all set! To run an example:
@@ -62,13 +63,12 @@ conda activate sc-env
 cd ~/<workspace>/TrajBridge/Trajbridge
 source install/setup.bash
 cd ~/<workspace>/TrajBridge/SplineController/scripts
-python spline2position_node.py line
+python spline2position_node.py --traj search
 ```
 After executing the terminal (3) command, the drone will arm, takeoff and fly to a starting position. Once there, it is ready to receive setpoint commands, which we send it through the terminal (4) command.
 
 Some notes on options:
-1. You can try out the velocity controller by running `python spline2velocity_node.py line`.
-2. You can change the trajectory you want to fly changing between the file names (with the '.json') in the SplineController/trajectories folder. You can also tweak/create new trajectories by editing the .json files. The flat outputs are, as their name implies, the flat outputs of the quadcopter [x,y,z,yaw] and their derivatives. Note that the yaw second and third derivative are free parameters (null values)
+1. You can change the trajectory you want to fly changing between the file names (with the '.json') in the SplineController/trajectories folder. You can also tweak/create new trajectories by editing the .json files. The flat outputs are, as their name implies, the flat outputs of the quadcopter [x,y,z,yaw] and their derivatives. Do not over-constrain your keyframes (intermediate frames should have the higher derivatives set to null)
 3. You can tweak the `trajbridge.launch.py` to do the following:
    1. `auto_start`: Setting this to True automates the drone arming and taking off. You can set this to False to do so manually (useful in hardware)
    2. `auto_land`: Setting this to True will cause the drone to land once it's done with the trajectory. Setting it to False will lock it at its current position while setting the yaw to the ready waypoint value (setting the position to ready waypoint might be dangerous). You can cause it to land by closing the trajbridge node or via RC.
