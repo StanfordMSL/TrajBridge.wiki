@@ -17,7 +17,7 @@ cd PX4-Autopilot
 git submodule update --init --recursive
 
 # Check out the SFTI branch
-git checkout feature/sfti
+git checkout feature/trajbridge
 
 # Turn off lockstep on the Iris model
 gedit <PX4-Autopilot folder>/Tools/simulation/gazebo-classic/sitl_gazebo-classic/models/iris/iris.sdf.jinja
