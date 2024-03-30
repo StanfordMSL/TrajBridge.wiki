@@ -39,8 +39,10 @@ colcon build
 conda create -n sc-env python=3.10
 conda activate sc-env
 
-# Install the package that your controller resides in using pip. Using SimpleController as an example:
+# Update gcc or else your conda environment won't be able to locate the ros2
 conda install -c conda-forge gcc=12.1.0
+
+# Install the package that your controller resides in using pip. Using SimpleController as an example:
 cd ~/<workspace>/TrajBridge/SimpleController
 pip install -e .
 ```
