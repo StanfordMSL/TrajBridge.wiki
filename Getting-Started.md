@@ -36,11 +36,11 @@ cd ~/<workspace>/Trajbridge/Trajbridge
 colcon build
 
 # Create and activate a conda environment for your package. We call ours sc-env after the SimpleController
-conda create -n sc-env
+conda create -n sc-env python=3.10
 conda activate sc-env
 
 # Install the package that your controller resides in using pip. Using SimpleController as an example:
-conda install pip
+conda install -c conda-forge gcc=12.1.0
 cd ~/<workspace>/TrajBridge/SimpleController
 pip install -e .
 ```
@@ -69,17 +69,16 @@ After executing the terminal (3) command, the drone will arm, takeoff and fly to
 
 Some notes on options:
 1. You can change the trajectory you want to fly changing between the file names (with the '.json') in the SplineController/trajectories folder. You can also tweak/create new trajectories by editing the .json files. The flat outputs are, as their name implies, the flat outputs of the quadcopter [x,y,z,yaw] and their derivatives. Do not over-constrain your keyframes (intermediate frames should have the higher derivatives set to null)
-3. You can tweak the `trajbridge.launch.py` to do the following:
+2. You can tweak the `trajbridge.launch.py` to do the following:
    1. `auto_start`: Setting this to True automates the drone arming and taking off. You can set this to False to do so manually (useful in hardware)
    2. `auto_land`: Setting this to True will cause the drone to land once it's done with the trajectory. Setting it to False will lock it at its current position while setting the yaw to the ready waypoint value (setting the position to ready waypoint might be dangerous). You can cause it to land by closing the trajbridge node or via RC.
    3. `wp_ready`: The ready waypoint [x,y,z,yaw] that the drone will start its trajectory from.
-4. When making the px4 firmware you might need to install a few packages that might not be on your system by default:
+3. When making the px4 firmware you might need to install a few packages that might not be on your system by default:
    1. `pip3 install kconfiglib`
    2. `pip3 install --user jinja2 jsonschema`
-5. Faced some issues in setting things up for Ubuntu 22.04. Seems like first doing the instructions in: https://docs.px4.io/main/en/dev_setup/dev_env_linux_ubuntu.html and then going through with the rest helps.
-6. You might also have to install gazebo-classic by default:
+4. Faced some issues in setting things up for Ubuntu 22.04. Seems like first doing the instructions in: https://docs.px4.io/main/en/dev_setup/dev_env_linux_ubuntu.html and then going through with the rest helps.
+5. You might also have to install gazebo-classic (default for Ubuntu 22.04 is Gazebo Ignition):
    1. `sudo apt remove gz-garden`
    2. `sudo apt install aptitude`
    3. `sudo aptitude install gazebo libgazebo11 libgazebo-dev`
-7. Might need to ensure that gcc within conda environment is up to date: `conda install -c conda-forge gcc=12.1.0`
-8. If you can't make in PX4-Autopilot folder due to permission issues (and when you try with sudo, it says something like can't find kconfiglib), you need to change permissions for the PX4-Autopilot folder. Do `sudo chown -R <username> PX4-Autopilot/`
+6. If you can't make in PX4-Autopilot folder due to permission issues (and when you try with sudo, it says something like can't find kconfiglib), you need to change permissions for the PX4-Autopilot folder. Do `sudo chown -R <username> PX4-Autopilot/`
