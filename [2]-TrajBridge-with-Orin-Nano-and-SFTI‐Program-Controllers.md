@@ -151,7 +151,7 @@ pip install -e .
 cd StanfordMSL/SFTI-Program/acados/interfaces/acados_template
 pip install -e .
 ```
-We are now ready to fly! Here's an example run in SITL:
+We are now ready to fly! Here's an example run using vehicle rates MPC in SITL:
 ```
 # In one terminal launch the micro-xrce
 micro-xrce-dds-agent udp4 -p 8888
@@ -172,7 +172,7 @@ source /opt/ros/humble/setup.bash (if you haven't already done so)
 cd StanfordMSL/TrajBridge/TrajBridge
 source install/setup.bash  (if you haven't already done so)
 cd SFTI-Program/scripts/
-python sfti2command_node.py --cohort 101 --course orbit --pilot va_M_Iceman --frame iris
+python sfti2command_node.py --cohort 101 --course orbit --pilot vr_M_Iceman --frame iris
 ```
 And an actual run in hardware:
 ```
@@ -198,7 +198,7 @@ source /opt/ros/humble/setup.bash (if you haven't already done so)
 cd StanfordMSL/TrajBridge/TrajBridge
 source install/setup.bash  (if you haven't already done so)
 cd SFTI-Program/scripts/
-python sfti2command_node.py --cohort 101 --course orbit --pilot va_M_Iceman --frame iris
+python sfti2command_node.py --cohort 101 --course orbit --pilot vr_M_Iceman --frame iris
 ```
 Additional Notes:
 1. To upload the custom PX4 firmware, navigate to the PX4 folder and, depending on the board do:
@@ -223,5 +223,5 @@ Additional Notes:
 6. For acados to work we need to update ~/.bashrc with:
    1. `export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:"/home/<user>/StanfordMSL/SFTI-Program/acados/lib"`
    2. `export ACADOS_SOURCE_DIR="/home/<user>/StanfordMSL/SFTI-Program/acados"`
-7. For vehicle rate control you can do:
-   1. python sfti2command_node.py --cohort 101 --course orbit --pilot vr_M_Iceman --frame iris
+7. For vehicle attitude control you can do:
+   1. python sfti2command_node.py --cohort 101 --course orbit --pilot va_M_Iceman --frame iris
