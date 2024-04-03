@@ -151,7 +151,30 @@ pip install -e .
 cd StanfordMSL/SFTI-Program/acados/interfaces/acados_template
 pip install -e .
 ```
-We are now ready to fly! Here's an example run:
+We are now ready to fly! Here's an example run in SITL:
+```
+# In one terminal launch the micro-xrce
+micro-xrce-dds-agent udp4 -p 8888
+
+# In another terminal, launch the simulation
+cd PX4-Autopilot
+make px4_sitl gazebo-classic
+
+# In the third terminal, launch the trajbridge state machine
+source /opt/ros/humble/setup.bash (might be prudent to put this in .bashrc)
+cd StanfordMSL/TrajBridge/TrajBridge
+source install/setup.bash
+ros2 launch px4_comm trajbridge.launch.py
+
+# In the fourth terminal, the SFTI node
+conda activate sfti-env
+source /opt/ros/humble/setup.bash (if you haven't already done so)
+cd StanfordMSL/TrajBridge/TrajBridge
+source install/setup.bash  (if you haven't already done so)
+cd SFTI-Program/scripts/
+python sfti2command_node.py --cohort 101 --course orbit --pilot va_M_Iceman --frame iris
+```
+And an actual run in hardware:
 ```
 # On the computer that you want to relay the mocap from:
 ros2 launch px4_comm mocap.launch.py
@@ -161,7 +184,7 @@ ssh carl@paradisefalls.local
 screen
 
 # In one terminal launch the micro-xrce
-sudo micro-xrce-dds-agent serial --dev /dev/ttyTHS0 -b 921600
+micro-xrce-dds-agent serial --dev /dev/ttyTHS0 -b 921600
 
 # In another terminal (ctrl,a,c) launch the trajbridge node
 source /opt/ros/humble/setup.bash (might be prudent to put this in .bashrc
