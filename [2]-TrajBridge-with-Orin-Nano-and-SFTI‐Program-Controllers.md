@@ -66,7 +66,7 @@ The other important package to install is conda:
 wget https://repo.anaconda.com/archive/Anaconda3-2024.02-1-Linux-aarch64.sh (note the arm flavour)
 bash Anaconda3-2024.02-1-Linux-aarch64.sh 
 ```
-Next we set up StanfordMSL workspaces we will use. First up is the micro-xrce-dds-agent for communicating between the Pixracer and the Orin over the serial port:
+Next we set up the micro-xrce-dds-agent for communicating between the Pixracer and the Orin over the serial port:
 ```
 # In a terminal on the Orin do:
 sudo snap install micro-xrce-dds-agent --edge
@@ -82,12 +82,30 @@ SELINUX=disabled (default is permissive)
 # Test out the serial communication
 sudo micro-xrce-dds-agent serial --dev /dev/ttyTSH0 --baudrate 921600
 ```
-Then we install TrajBridge:
+And now its time for the StanfordMSL workspace. This is where the relevant repositories (PX4-Autopilot, TrajBridge and SFTI-Program) will recide.
 ```
-# Create and navigate to our workspace folder
+# Create and navigate to our workspace folder (feel free to change the name)
 mkdir StanfordMSL
 cd StanfordMSL
+```
+First up, we install PX4-Autopilot (for SITL testing)
+```
+# Clone our version locked copy of the PX4-Autopilot workspace:
+git clone https://github.com/StanfordMSL/PX4-Autopilot.git
 
+# Install the PX4-Autopilot submodules
+cd PX4-Autopilot
+git submodule update --init --recursive
+
+# Check out the SFTI branch
+git checkout feature/trajbridge
+
+# Turn off lockstep on the Iris model
+gedit <PX4-Autopilot folder>/Tools/simulation/gazebo-classic/sitl_gazebo-classic/models/iris/iris.sdf.jinja
+Search and set <enable_lockstep>0</enable_lockstep> (default is: <enable_lockstep>1</enable_lockstep>)
+```
+Then we install TrajBridge (for ROS2-PX4 link):
+```
 # Clone TrajBridge
 git clone https://github.com/StanfordMSL/TrajBridge.git
 
@@ -95,11 +113,8 @@ git clone https://github.com/StanfordMSL/TrajBridge.git
 cd TrajBridge/TrajBridge
 colcon build (don't forget to source your ROS setup bash. e.g: source /opt/ros/humble/setup.bash
 ```
-Finally, we install the SFTI package
+Finally, we install the SFTI package (for some neural network based controllers):
 ```
-# Back to workspace folder
-cd StanfordMSL
-
 # Clone and checkout appropriate branch
 git clone https://github.com/StanfordMSL/SFTI-Program.git
 (checkout appropriate branch)
@@ -160,7 +175,7 @@ source /opt/ros/humble/setup.bash (if you haven't already done so)
 cd StanfordMSL/TrajBridge/TrajBridge
 source install/setup.bash  (if you haven't already done so)
 cd SFTI-Program/scripts/
-python sfti2trajectory_node.py --cohort 101 --course orbit --pilot TS_Iceman
+python sfti2command_node.py --cohort 101 --course orbit --pilot va_M_Iceman --frame iris
 ```
 Additional Notes:
 1. To upload the custom PX4 firmware, navigate to the PX4 folder and, depending on the board do:
@@ -185,3 +200,5 @@ Additional Notes:
 6. For acados to work we need to update ~/.bashrc with:
    1. `export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:"/home/<user>/StanfordMSL/SFTI-Program/acados/lib"`
    2. `export ACADOS_SOURCE_DIR="/home/<user>/StanfordMSL/SFTI-Program/acados"`
+7. For vehicle rate control you can do:
+   1. python sfti2command_node.py --cohort 101 --course orbit --pilot vr_M_Iceman --frame iris
