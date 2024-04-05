@@ -97,8 +97,11 @@ git clone https://github.com/StanfordMSL/PX4-Autopilot.git
 cd PX4-Autopilot
 git submodule update --init --recursive
 
-# Check out the SFTI branch
+# Check out the TrajBridge branch
+make clean
+make distclean
 git checkout feature/trajbridge
+make submodulesclean
 
 # Turn off lockstep on the Iris model
 gedit <PX4-Autopilot folder>/Tools/simulation/gazebo-classic/sitl_gazebo-classic/models/iris/iris.sdf.jinja
