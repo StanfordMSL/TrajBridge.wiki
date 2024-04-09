@@ -140,7 +140,7 @@ make install -j4
 # If ARM: t_renderer_arm -> t_renderer
 
 # Create your conda environment
-conda create -n sfti-env python=3.10
+conda create -n sfti-env python=3.10 (3.8 if your Ubuntu is 20.04)
 conda activate sfti-env
 
 # Update gcc or else your conda environment won't be able to locate the ros2
