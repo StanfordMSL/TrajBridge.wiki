@@ -1,17 +1,19 @@
-| Item    | Brief | Unit Count | Source |
-| -------- | ------- | ------- | ------- |
-| Lumenier QAV-CINE Quadcopter Frame 5"  | Frame | 1 | https://www.getfpv.com/lumenier-qav-pro-whoop-5-cinequads-edition-frame-kit.html | 
-| mRo PixRacer Pro | Flight Controller (FC) | 1 | https://store.mrobotics.io/mRo-PixRacer-Pro-p/m10064c.htm | 
-| NVIDIA Jetson Orin Nano | Companion Computer (CC) | 1 | https://a.co/d/0N0ugTT | 
-| mRo Power Zero | FC Step-Down | 1 | https://store.mrobotics.io/product-p/m10077a.htm | 
-| 12V, 2.4A Step-Down Voltage Regulator D36V28F12 | CC Step-Down | 1 | https://www.pololu.com/product/3786 | 
-| 5.5mm x 2.5mm 90 Degree Right Angle DC Power Male Plug Jack | CC Power Cable | 1 | 5.5mm x 2.5mm 90 Degree Right Angle DC Power Male Plug Jack to Bare Wire Open End Pigtail Power Cable Cord for DC Power Supply |
-| FrSky R-XSR 2.4GHz 16CH ACCST Micro Receiver w/ S-Bus & CPPM | Radio Receiver | 1 | https://a.co/d/7lZDkfE | 
-| F55A PROⅡ•F3 6S 4IN1 32bit | ESC | 1 | https://www.getfpv.com/t-motor-f55a-pro-ii-f3-55a-3-6s-blheli32-4-in-1-esc-w-bec-mcu-f3-version.html | 
-| TATTU R-Line 14.8V 2000mAh 4S 120C FPV Lipo Battery with XT60 Plug for FPV Racing | Battery | 1 | https://a.co/d/h2vOrpR | 
-| Readytosky RS2205 2300KV Brushless Motor CW/CCW 3-4S RC Motors for FPV Racing Drone FPV Multicopter | Motors | 4 | https://a.co/d/3H2mocw 
-| 
-| HQProp Ethix S3 Watermelon Propellers | Propellers | 4 | https://www.getfpv.com/ethix-s3-watermelon-propellers.html | 
+| Item    | Brief | Unit Count |
+| :-------- | :-------: | :-------: |
+| [Lumenier QAV-CINE Quadcopter Frame 5"](https://www.getfpv.com/lumenier-qav-pro-whoop-5-cinequads-edition-frame-kit.html)  | Frame | 1 |  | 
+| [mRo PixRacer Pro](https://store.mrobotics.io/mRo-PixRacer-Pro-p/m10064c.htm) | Flight Controller (FC) | 1 | 
+| [NVIDIA Jetson Orin Nano](https://a.co/d/0N0ugTT) | Companion Computer (CC) | 1 | 
+| [Western Digital 1TB NVMe Internal Solid State Drive](https://a.co/d/9GeAu3P) | CC Storage | 1 | 
+| [mRo Power Zero](https://store.mrobotics.io/product-p/m10077a.htm) | FC Step-Down | 1 |
+| [12V, 2.4A Step-Down Voltage Regulator D36V28F12](https://www.pololu.com/product/3786) | CC Step-Down | 1 | 
+| [5.5mmx2.5mm 90 Degree Right Angle DC Power Jack](https://a.co/d/fNSMu96) | CC Power Cable | 1 |
+| [Breadboard Jumper Ribbons](https://a.co/d/hhZSuk9) | CC to FC Connector | 3 |
+| [FrSky R-XSR 2.4GHz 16CH ACCST Micro Receiver](https://a.co/d/7lZDkfE) | Radio Receiver | 1 |
+| [F55A PROⅡ•F3 6S 4IN1 32bit](https://www.getfpv.com/t-motor-f55a-pro-ii-f3-55a-3-6s-blheli32-4-in-1-esc-w-bec-mcu-f3-version.html) | ESC | 1 | 
+| [TATTU R-Line 14.8V 2000mAh 4S 120C with XT60 Plug for FPV Racing](https://a.co/d/h2vOrpR) | Battery | 1 | 
+| [Readytosky RS2205 2300KV Brushless Motor CW/CCW](https://a.co/d/3H2mocw) | Motors | 4 |
+| [FrSky Taranis X9D Plus 2019](https://a.co/d/8Sm8pNZ) | Radio Transmitter | 1 | 
+| [HQProp Ethix S3 Watermelon Propellers](https://www.getfpv.com/ethix-s3-watermelon-propellers.html) | Propellers | 4 | 
 
 
 
