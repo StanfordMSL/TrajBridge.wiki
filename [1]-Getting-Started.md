@@ -53,7 +53,7 @@ micro-xrce-dds-agent udp4 -p 8888
 
 # In terminal (2) launch the quadcopter in Gazebo:
 cd ~/<workspace>/PX4-Autopilot
-make px4_sitl gazebo-classic
+PX4_UXRCE_DDS_NS=drone5 make px4_sitl gazebo-classic
 
 # In terminal (3) launch the trajbridge node:
 cd ~/<workspace>/TrajBridge/Trajbridge
