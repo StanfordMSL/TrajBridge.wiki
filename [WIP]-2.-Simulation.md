@@ -16,7 +16,7 @@ git clone https://github.com/StanfordMSL/PX4-Autopilot.git
 cd PX4-Autopilot
 git submodule update --init --recursive
 
-# Check out the SFTI branch
+# Check out the trajbridge branch
 git checkout feature/trajbridge
 
 # Turn off lockstep on the Iris model
