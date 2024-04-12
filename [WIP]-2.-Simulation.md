@@ -1,5 +1,5 @@
 ## Current Steps
-We first setup TrajBridge in SITL to familiarize ourselves with what it does within simulated environment. The steps are almost identical to the actual flight setup.
+We first setup TrajBridge in SITL to familiarize ourselves with what it does within simulated environment. The steps are almost identical to the actual flight setup. These instructions assumes you are on a machine running Ubuntu 22.04 (but it works on Ubuntu 20.04 with some small changes).
 
 To run the SITL we start by setting up the PX4-Autopilot and Gazebo code:
 ```
