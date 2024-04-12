@@ -1,5 +1,5 @@
 ## Current Steps
-We first setup TrajBridge in SITL to familiarize ourselves with what it does within simulated environment. The steps are almost identical to the actual flight setup. These instructions assumes you are on a machine running Ubuntu 22.04 (but it works on Ubuntu 20.04 with some small changes).
+We first setup TrajBridge in SITL to familiarize ourselves with what it does within simulated environment. The steps are almost identical to the actual flight setup.
 
 To run the SITL we start by setting up the PX4-Autopilot and Gazebo code:
 ```
@@ -36,7 +36,7 @@ cd ~/<workspace>/Trajbridge/Trajbridge
 colcon build
 
 # Create and activate a conda environment for your package. We call ours sc-env after the SimpleController
-conda create -n sc-env python=3.10 (use 3.8 if you are on Ubuntu 20.04)
+conda create -n sc-env python=3.10
 conda activate sc-env
 
 # Update gcc or else your conda environment won't be able to locate the ros2
@@ -53,7 +53,7 @@ micro-xrce-dds-agent udp4 -p 8888
 
 # In terminal (2) launch the quadcopter in Gazebo:
 cd ~/<workspace>/PX4-Autopilot
-make px4_sitl gazebo-classic
+PX4_UXRCE_DDS_NS=drone5 make px4_sitl gazebo-classic
 
 # In terminal (3) launch the trajbridge node:
 cd ~/<workspace>/TrajBridge/Trajbridge
