@@ -21,6 +21,5 @@ The wiki is structured as follows:\
 **Companion Computer**: The high level controller where we will be implementing research stuff.\
 **External Pose Estimate**: Here we implement a ground truth reference that uses motion capture.\
 **MSL Drone Tracker**: Updated list of current MSL drones.\
-**Reference Diagrams**: Some useful diagrams.
 
 Given that many of the tools that we use are products of ongoing development, we felt that it was prudent to fork and 'freeze' many of the repositories that we use. Some of these are internal to StanfordMSL. Contact one of the repository contributors if you want access.
