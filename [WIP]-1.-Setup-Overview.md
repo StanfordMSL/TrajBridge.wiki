@@ -1,19 +1,11 @@
 
 # **Hardware**
 ## Flightroom Hardware
-![Screenshot from 2022-10-18 12-00-15](https://user-images.githubusercontent.com/9346297/196520318-2f1ea481-57ef-45b3-89f3-b8025e3c79af.png)
-![Screenshot from 2022-10-18 12-00-28](https://user-images.githubusercontent.com/9346297/196520319-6be76ee3-22dd-4ca7-aec4-026dd2e644bf.png)
+![Screenshot from 2024-04-11 17-55-35](https://github.com/StanfordMSL/TrajBridge/assets/9346297/1357194c-12ad-49fe-af54-270be342f7c3)
+![Screenshot from 2024-04-11 17-06-04](https://github.com/StanfordMSL/TrajBridge/assets/9346297/da94649e-8bdf-45c4-8b1f-9ef8e6a16353)
 
 ## Drone Hardware
-![Screenshot from 2022-10-18 12-01-37](https://user-images.githubusercontent.com/9346297/196520542-44b2e77c-181c-4c18-b2d9-4cd52704ec30.png)
-TODO: transfer over full build details
+![Screenshot from 2024-04-11 17-06-11](https://github.com/StanfordMSL/TrajBridge/assets/9346297/87e42e45-f809-410c-aa4d-bdcf78daf2e3)
 
-# **Software**
-## Flightroom ROS Nodes
-![Screenshot from 2022-10-18 15-28-52](https://user-images.githubusercontent.com/9346297/196557157-6aea706d-f41f-463e-9eb6-55b198826d7c.png)
-## Setpoint Publisher State Machine
-![Screenshot from 2022-10-18 12-33-56](https://user-images.githubusercontent.com/9346297/196526893-c3bb661b-4716-463d-99a1-7a201fd6bc73.png)
-
-The PX4 is the low-level controller and at this level, there is little room and few tools for implementing novel robotics research. But you can expose it to a more high-level controller that can do those things. 
-
-It's extremely useful to have a ground truth reference, both as an incremental development step (where the state estimation problem is solved) and as a safety net (to catch the drone if it does something wrong). \
+## TrajBridge State Machine
+![Screenshot from 2024-04-11 17-54-16](https://github.com/StanfordMSL/TrajBridge/assets/9346297/50e147f4-f420-404a-9f3e-7239a700ad8a)
