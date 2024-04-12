@@ -1,4 +1,4 @@
-<img src="https://github.com/StanfordMSL/TrajBridge/assets/9346297/9ce7734d-cda2-4fad-9074-1c7b17ed48d2" width="70%" />
+<img src="https://github.com/StanfordMSL/TrajBridge/assets/9346297/9ce7734d-cda2-4fad-9074-1c7b17ed48d2" width="90%" />
 
 Below is the Bill of Materials for a standard MSL drone.
 | Item    | Brief | Unit Count |
