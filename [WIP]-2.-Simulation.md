@@ -84,3 +84,6 @@ Some notes on options:
    2. `sudo apt install aptitude`
    3. `sudo aptitude install gazebo libgazebo11 libgazebo-dev`
 6. If you can't make in PX4-Autopilot folder due to permission issues (and when you try with sudo, it says something like can't find kconfiglib), you need to change permissions for the PX4-Autopilot folder. Do `sudo chown -R <username> PX4-Autopilot/`
+7. Sometime the lockstep in simulation misbehaves so you'll need to turn it off in the model config file:
+   1. gedit <PX4-Autopilot folder>/Tools/simulation/gazebo-classic/sitl_gazebo-classic/models/iris/iris.sdf.jinja
+   2. Search and set <enable_lockstep>0</enable_lockstep> (default is: <enable_lockstep>1</enable_lockstep>)
