@@ -14,7 +14,7 @@ Of specific interest to us, and the focus of this repository, is the amalgamatio
 Many of these things already exist independently and are mature ongoing developments, but putting them all together has been... quite the experience. So really, this repository is an attempt to very clearly explain how to put them all together.
 
 The wiki is structured as follows:\
-**Setup Overview**: Description of the hardware and software we use and how they are connected to each other.\
+**Diagram Overview**: Description of the hardware and software we use and how they are connected to each other.\
 **Simulation**: Setting up a software-in-the-loop simulation. All you need is a laptop!\
 **Drone Hardware**: Assembling a good research drone. This is a deep dive on strictly the hardware.\
 **Flight Controller**: Configuring the PX4 to link it to a high level controller and motion capture.\
