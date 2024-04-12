@@ -102,10 +102,6 @@ make clean
 make distclean
 git checkout feature/trajbridge
 make submodulesclean
-
-# Turn off lockstep on the Iris model
-gedit <PX4-Autopilot folder>/Tools/simulation/gazebo-classic/sitl_gazebo-classic/models/iris/iris.sdf.jinja
-Search and set <enable_lockstep>0</enable_lockstep> (default is: <enable_lockstep>1</enable_lockstep>)
 ```
 Then we install TrajBridge (for ROS2-PX4 link):
 ```
