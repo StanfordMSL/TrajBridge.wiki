@@ -18,10 +18,6 @@ git submodule update --init --recursive
 
 # Check out the trajbridge branch
 git checkout feature/trajbridge
-
-# Turn off lockstep on the Iris model
-gedit <PX4-Autopilot folder>/Tools/simulation/gazebo-classic/sitl_gazebo-classic/models/iris/iris.sdf.jinja
-Search and set <enable_lockstep>0</enable_lockstep> (default is: <enable_lockstep>1</enable_lockstep>)
 ```
 Then we set up Trajbridge:
 ```
