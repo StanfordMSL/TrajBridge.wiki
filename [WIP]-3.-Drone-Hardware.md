@@ -1,3 +1,6 @@
+<img src="https://github.com/StanfordMSL/TrajBridge/assets/9346297/9ce7734d-cda2-4fad-9074-1c7b17ed48d2" width="70%" />
+
+Below is the Bill of Materials for a standard MSL drone.
 | Item    | Brief | Unit Count |
 | :-------- | :-------: | :-------: |
 | [Lumenier QAV-CINE Quadcopter Frame 5"](https://www.getfpv.com/lumenier-qav-pro-whoop-5-cinequads-edition-frame-kit.html)  | Frame | 1 |  | 
